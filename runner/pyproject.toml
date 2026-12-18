@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "time-travel-replay-engine"
+version = "0.1.0"
+description = "Checkpoint fork, RFC 6902 mutation, side-effect guard, and assertion runner for Time-Travel Proxy"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+tt-replay = "replay_engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["replay_engine*"]

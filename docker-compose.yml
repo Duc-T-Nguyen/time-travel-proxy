@@ -1,0 +1,41 @@
+services:
+  runner:
+    build:
+      context: ./runner
+    environment:
+      TT_DATA_DIR: /data
+      TT_RUNNER_HOST: 0.0.0.0
+      TT_RUNNER_PORT: 8081
+      TT_DEFAULT_UPSTREAM: http://runner:8081/mock-upstream
+    volumes:
+      - trace_data:/data
+    ports:
+      - "8081:8081"
+
+  proxy:
+    build:
+      context: ./proxy
+    depends_on:
+      - runner
+    environment:
+      TT_DATA_DIR: /data
+      TT_LISTEN_ADDR: 0.0.0.0:8080
+      TT_RUNNER_URL: http://runner:8081
+      TT_DEFAULT_UPSTREAM: http://runner:8081/mock-upstream
+    volumes:
+      - trace_data:/data
+    ports:
+      - "8080:8080"
+
+  ui:
+    build:
+      context: ./ui
+    depends_on:
+      - proxy
+    environment:
+      VITE_PROXY_URL: http://proxy:8080
+    ports:
+      - "5173:5173"
+
+volumes:
+  trace_data:
